@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Queen Musti Ji ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            background: radial-gradient(circle at center, #4b0026 0%, #0d000d 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Georgia', serif;
+            touch-action: manipulation;
+            color: #fff;
+        }
+
+        /* Stage 1: Expanded to 7x7 grid for high-definition heart letters */
+        #letter-container {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px; 
+            transition: opacity 0.4s;
+            z-index: 10;
+        }
+
+        .grid-heart {
+            font-size: 28px; 
+            text-shadow: 0 0 15px #ff4d6d, 0 0 5px #fff;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+
+        #main-wrapper {
+            position: absolute;
+            text-align: center;
+            display: none;
+            z-index: 20;
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .item-display {
+            font-size: 8rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            transition: transform 0.3s;
+            position: relative;
+            cursor: pointer;
+            filter: drop-shadow(0 0 20px rgba(255, 77, 109, 0.5));
+        }
+
+        #smoke-wrap {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .smoke {
+            font-size: 2rem;
+            opacity: 0;
+            animation: rise 2s forwards;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0); opacity: 0.8; }
+            100% { transform: translateY(-100px); opacity: 0; }
+        }
+
+        .final-message {
+            color: #ffb3c1;
+            font-size: 2.8rem;
+            font-weight: bold;
+            text-shadow: 0 0 25px #ff4d6d;
+            line-height: 1.2;
+            margin-top: 20px;
+        }
+
+        #story-text {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .romantic-btn {
+            background-color: transparent;
+            border: 2px solid #ff4d6d;
+            color: #ff4d6d;
+            padding: 10px 20px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-top: 25px;
+            border-radius: 25px;
+            display: none;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #gift-card {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: linear-gradient(135deg, #3d001f 0%, #1a001a 100%);
+            width: 80%;
+            max-width: 320px;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #ff4d6d;
+            box-shadow: 0 0 40px rgba(255, 77, 109, 0.6);
+            z-index: 50;
+            text-align: center;
+            transition: transform 0.5s ease-out;
+        }
+
+        #gift-card.show { transform: translate(-50%, -50%) scale(1); }
+
+        #proposal-area {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .proposal-text {
+            font-size: 2.2rem;
+            color: #ffb3c1;
+            font-weight: bold;
+            text-shadow: 0 0 15px #ff4d6d;
+            margin: 20px 0;
+        }
+
+        .ring { font-size: 5rem; display: block; margin-bottom: 10px; filter: drop-shadow(0 0 10px #ffd700); }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn {
+            background: linear-gradient(to bottom, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        #no-btn {
+            background-color: #5c5c5c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .burst-heart { position: absolute; pointer-events: none; z-index: 100; color: #ff4d6d; }
+    </style>
+</head>
+<body onclick="handleClick()">
+
+    <div id="letter-container"></div>
+
+    <div id="main-wrapper">
+        <div class="item-display" id="item-emoji-wrap">
+            <span id="item-emoji">🎂</span>
+            <div id="smoke-wrap"></div>
+        </div>
+        <div class="final-message" id="heading-text">HAPPY BIRTHDAY<br>MUSTI JI ❤️</div>
+        <p id="story-text">Tap the cake to blow out the candles!</p>
+        <button class="romantic-btn" id="story-btn" onclick="nextStage(event)"></button>
+    </div>
+
+    <div id="gift-card">
+        <div id="card-content">
+            <div style="color: #ffb3c1; font-size: 1.6rem; margin-bottom: 15px; text-shadow: 0 0 10px #ff4d6d;">My Dearest Wife, 💖</div>
+            <div style="line-height: 1.6; margin-bottom: 20px;">
+                Musti Ji, You are my happiness, my life, and my everything.<br><br>
+                On your birthday, I want to remind you how deeply I love you.<br><br>
+            </div>
+            <button class="romantic-btn" id="propose-btn" style="display:inline-block;" onclick="showProposal(event)">Click for my final wish...</button>
+        </div>
+
+        <div id="proposal-area">
+            <span class="ring">💍</span>
+            <div class="proposal-text">Will you marry me?</div>
+            <div class="btn-group" id="button-container">
+                <button class="yes-btn" onclick="celebrate(event)">YES</button>
+                <button id="no-btn" onclick="duplicateYes(event)">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('letter-container');
+        const mainWrapper = document.getElementById('main-wrapper');
+        const itemEmoji = document.getElementById('item-emoji');
+        const storyText = document.getElementById('story-text');
+        const smokeWrap = document.getElementById('smoke-wrap');
+        const storyBtn = document.getElementById('story-btn');
+        const giftCard = document.getElementById('gift-card');
+        const buttonContainer = document.getElementById('button-container');
+
+        let isInteractionActive = false;
+        let currentStage = 'cake';
+        let yesCount = 1;
+        
+        // Strictly Updated for 7x7 Grid to solve A/R and M/H confusion
+        const patterns = {
+            'H': [1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,1,1,1,1,1, 1,1,1,1,1,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1],
+            'A': [0,0,1,1,1,0,0, 0,1,1,1,1,1,0, 1,1,0,0,0,1,1, 1,1,1,1,1,1,1, 1,1,1,1,1,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1],
+            'P': [1,1,1,1,1,1,0, 1,1,1,1,1,1,1, 1,1,0,0,0,1,1, 1,1,1,1,1,1,0, 1,1,1,1,1,1,0, 1,1,0,0,0,0,0, 1,1,0,0,0,0,0],
+            'Y': [1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 0,1,1,0,1,1,0, 0,0,1,1,1,0,0, 0,0,1,1,1,0,0, 0,0,1,1,1,0,0, 0,0,1,1,1,0,0],
+            'B': [1,1,1,1,1,1,0, 1,1,1,1,1,1,1, 1,1,0,0,0,1,1, 1,1,1,1,1,1,0, 1,1,1,1,1,1,0, 1,1,0,0,0,1,1, 1,1,1,1,1,1,0],
+            'I': [1,1,1,1,1,1,1, 1,1,1,1,1,1,1, 0,0,0,1,1,0,0, 0,0,0,1,1,0,0, 0,0,0,1,1,0,0, 1,1,1,1,1,1,1, 1,1,1,1,1,1,1],
+            'R': [1,1,1,1,1,1,0, 1,1,1,1,1,1,1, 1,1,0,0,0,1,1, 1,1,1,1,1,1,0, 1,1,1,1,1,1,0, 1,1,0,0,1,1,0, 1,1,0,0,0,1,1],
+            'T': [1,1,1,1,1,1,1, 1,1,1,1,1,1,1, 0,0,0,1,1,0,0, 0,0,0,1,1,0,0, 0,0,0,1,1,0,0, 0,0,0,1,1,0,0, 0,0,0,1,1,0,0],
+            'D': [1,1,1,1,1,0,0, 1,1,1,1,1,1,0, 1,1,0,0,1,1,1, 1,1,0,0,1,1,1, 1,1,0,0,1,1,1, 1,1,1,1,1,1,0, 1,1,1,1,1,0,0],
+            'M': [1,1,0,0,0,1,1, 1,1,1,0,1,1,1, 1,1,1,1,1,1,1, 1,1,0,1,0,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1],
+            'U': [1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,0,0,0,1,1, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0],
+            'S': [0,1,1,1,1,1,1, 1,1,1,1,1,1,1, 1,1,0,0,0,0,0, 0,1,1,1,1,1,0, 0,0,0,0,0,1,1, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0],
+            'J': [0,0,0,0,1,1,1, 0,0,0,0,1,1,1, 0,0,0,0,1,1,1, 0,0,0,0,1,1,1, 1,1,0,0,1,1,1, 1,1,1,1,1,1,1, 0,1,1,1,1,1,0]
+        };
+
+        const fullText = "HAPPYBIRTHDAYMUSTIJI";
+        let currentIndex = 0;
+
+        function runLetterSequence() {
+            if (currentIndex < fullText.length) {
+                container.style.opacity = 0;
+                setTimeout(() => {
+                    drawLetter(fullText[currentIndex]);
+                    container.style.opacity = 1;
+                    currentIndex++;
+                    setTimeout(runLetterSequence, 1200); 
+                }, 400); 
+            } else {
+                startLoveBurst();
+            }
+        }
+
+        function drawLetter(char) {
+            container.innerHTML = '';
+            patterns[char].forEach(bit => {
+                const div = document.createElement('div');
+                div.className = 'grid-heart';
+                div.innerHTML = bit === 1 ? '❤️' : '&nbsp;';
+                container.appendChild(div);
+            });
+        }
+
+        function startLoveBurst() {
+            container.style.display = 'none';
+            for (let i = 0; i < 40; i++) createParticle();
+            setTimeout(() => {
+                mainWrapper.style.display = 'block';
+                mainWrapper.offsetHeight; 
+                mainWrapper.style.opacity = 1;
+                isInteractionActive = true;
+            }, 600);
+        }
+
+        function handleClick() {
+            if (!isInteractionActive) return;
+            if (currentStage === 'cake') blowCandles();
+            else if (currentStage === 'gift') openGift();
+        }
+
+        function blowCandles() {
+            isInteractionActive = false;
+            const smoke = document.createElement('div');
+            smoke.className = 'smoke';
+            smoke.innerHTML = '💨';
+            smokeWrap.appendChild(smoke);
+            itemEmoji.style.filter = "grayscale(0.6)";
+            storyText.innerHTML = "Make a wish! 🌟";
+            storyText.style.color = "#ffd700";
+            for (let i = 0; i < 15; i++) createParticle();
+            setTimeout(() => {
+                itemEmoji.style.filter = "grayscale(0)";
+                itemEmoji.innerHTML = '🍰';
+                storyText.innerHTML = "A piece just for you, my love! 💖";
+                storyBtn.innerHTML = "A gift for you!";
+                storyBtn.style.display = "inline-block";
+                currentStage = 'slice';
+            }, 2200);
+        }
+
+        function nextStage(event) {
+            event.stopPropagation();
+            if (currentStage === 'slice') {
+                itemEmoji.innerHTML = '🎁';
+                storyText.innerHTML = "A surprise... Tap the gift box!";
+                storyBtn.style.display = "none";
+                currentStage = 'gift';
+                isInteractionActive = true;
+            }
+        }
+
+        function openGift() {
+            isInteractionActive = false;
+            for (let i = 0; i < 40; i++) createParticle('💖');
+            mainWrapper.style.opacity = 0;
+            setTimeout(() => {
+                mainWrapper.style.display = "none";
+                giftCard.style.display = "block";
+                giftCard.offsetHeight; 
+                giftCard.classList.add('show');
+            }, 600);
+        }
+
+        function showProposal(event) {
+            event.stopPropagation();
+            document.getElementById('card-content').style.display = 'none';
+            document.getElementById('proposal-area').style.display = 'block';
+        }
+
+        function duplicateYes(event) {
+            event.stopPropagation();
+            if (yesCount < 50) {
+                const currentYesCount = yesCount;
+                for(let i=0; i < currentYesCount; i++) {
+                    const newYes = document.createElement('button');
+                    newYes.className = 'yes-btn';
+                    newYes.innerHTML = 'YES';
+                    newYes.onclick = celebrate;
+                    buttonContainer.insertBefore(newYes, document.getElementById('no-btn'));
+                    yesCount++;
+                }
+            } else {
+                document.getElementById('no-btn').style.display = 'none';
+            }
+        }
+
+        function celebrate(event) {
+            event.stopPropagation();
+            document.getElementById('proposal-area').innerHTML = "<div class='proposal-text'>I LOVE YOU FOREVER! ❤️</div>";
+            setInterval(() => createParticle('❤️'), 100);
+            setInterval(() => createParticle('💖'), 150);
+        }
+
+        function createParticle(heartType = '❤️') {
+            const p = document.createElement('div');
+            p.className = 'burst-heart';
+            p.innerHTML = heartType;
+            document.body.appendChild(p);
+            p.style.left = '50%'; p.style.top = '50%';
+            p.style.fontSize = (15 + Math.random() * 15) + 'px';
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 5 + Math.random() * 10;
+            p.animate([
+                { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+                { transform: `translate(${Math.cos(angle)*velocity*20}px, ${Math.sin(angle)*velocity*20}px) scale(0)`, opacity: 0 }
+            ], { duration: 1500 }).onfinish = () => p.remove();
+        }
+
+        runLetterSequence();
+    </script>
+</body>
+</html>
